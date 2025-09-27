@@ -37,7 +37,7 @@ def displayTasks():
     for id in tarefas:
         tarefa, status = tarefas[id]
         print(f'ID:{id} | {tarefa} | Status: {status}')
-    
+
 #///////////////PAINEL DE TAREFAS///////////////////////
 
 
@@ -75,37 +75,58 @@ try:
 
             displayTasks()
 
-            EditforId = int(input('\n\nDigite o ID da Tarefa que deseja Editar: '))
-            update_task(EditforId)        
-            Enter = input("Pressione Enter para continuar...")
+            try:
+                EditforId = int(input('\n\nDigite o ID da Tarefa que deseja Editar: '))
+                update_task(EditforId)        
+                Enter = input("Pressione Enter para continuar...")
+                system('cls') #apagar a Tela
+            except ValueError:
+                print("Valor Informado está Incorreto")
+                Enter = input("Pressione Enter para continuar...")
+                system('cls') #apagar a Tela
 
-            system('cls') #apagar a Tela
+
 
         elif op == 3:
             #Excluir uma Tarefa
             print("              Excluindo uma Tarefa               \n",)
             displayTasks()
 
-            ExcludeforId = int(input('\n\nDigite o ID da Tarefa que deseja Deletar: '))
-            exclude_task(ExcludeforId)
-            Enter = input("Pressione Enter para continuar...")
-
-            system('cls') #apagar a Tela
+            try:
+                ExcludeforId = int(input('\n\nDigite o ID da Tarefa que deseja Deletar: '))
+                exclude_task(ExcludeforId)
+                Enter = input("Pressione Enter para continuar...")
+                system('cls') #apagar a Tela
+            except ValueError:
+                print("Valor Informado está Incorreto")
+                Enter = input("Pressione Enter para continuar...")
+                system('cls') #apagar a Tela
 
 
         elif op == 4:
             #Marcar uma Tarefa como Concluido
             print("              Marcando uma Tarefa Concluida            \n",)
             displayTasks()
-            change_statusForId = int(input('\n\nDigite o ID da Tarefa Concluida: '))
-            changeStatus(change_statusForId)
-            Enter = input("Pressione Enter para continuar...")
 
-            system('cls') #apagar a Tela
+            try:
+                change_statusForId = int(input('\n\nDigite o ID da Tarefa Concluida: '))
+                changeStatus(change_statusForId)
+                Enter = input("Pressione Enter para continuar...")
+                system('cls') #apagar a Tela
+            except ValueError:
+                print("Valor Informado está Incorreto")
+                Enter = input("Pressione Enter para continuar...")
+                system('cls') #apagar a Tela
 
-        else:
+        elif op == 5:
             #Saindo do Programa
             print('\n Saindo da Lista de Tarefas...')
+        else:
+            #Caso não seja nenhum dos valores
+            system('cls') #apagar a Tela
+            print('\n Operação Incorreta!')
+            Enter = input("Pressione Enter para voltar ao Menu de Opções...")
+            system('cls') #apagar a Tela
+    
 except ValueError:
-    print("Valor Informado está Incorreto")
-        
+    print("Valor Informado está Incorreto")
